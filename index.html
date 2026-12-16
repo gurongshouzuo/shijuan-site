@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>试卷库 · 大学生成长实验室</title>
+<meta name="description" content="各省各市中小学、高中、大学、四级六级及考研考公等试卷索引与原创模拟练习">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;background:#f4efe3;color:#17233b}
+a{color:#2456c8;text-decoration:none}header{background:#12295e;color:#fff;padding:18px 16px}
+.wrap{max-width:1180px;margin:auto;padding:0 14px}header .wrap{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between}
+.logo{font-family:serif;font-size:22px;font-weight:700}.logo small{display:block;font-size:11px;letter-spacing:2px;color:#d4a858}
+h1{font-family:serif;font-size:clamp(28px,5vw,44px);margin:26px 0 8px}.sub{color:#5a657d;line-height:1.7}
+.hero{background:linear-gradient(135deg,#12295e,#2456c8);color:#fff;border-radius:20px;padding:26px;margin:18px 0}
+.hero h1{margin-top:0}.hero .sub{color:#dbe6ff}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.stat{background:#ffffff22;border:1px solid #ffffff44;border-radius:14px;padding:10px 16px}.stat b{font-size:22px;display:block}
+.panel{background:#fff;border:1px solid #e3dcc9;border-radius:18px;padding:16px;margin:14px 0;box-shadow:0 4px 18px #12295e10}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+label{font-size:13px;color:#5a657d;display:block;margin-bottom:5px}select,input{width:100%;padding:11px;border:1px solid #cfd6e4;border-radius:11px;font-size:15px;background:#fff}
+.btn{border:0;border-radius:999px;padding:11px 18px;background:#2456c8;color:#fff;font-weight:700;cursor:pointer;font-size:15px}
+.btn.gold{background:#d4a858;color:#231a05}.btn.ghost{background:#eef2fb;color:#2456c8}.btn:disabled{opacity:.5}
+.row{display:flex;gap:9px;flex-wrap:wrap;align-items:center}.grow{flex:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(255px,1fr));gap:13px;margin:14px 0}
+.card{background:#fff;border:1px solid #e3dcc9;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.card h3{margin:0;font-size:17px;line-height:1.45}.meta{color:#68738c;font-size:13px;line-height:1.7}
+.tag{display:inline-block;background:#eef2fb;color:#2456c8;border-radius:999px;padding:3px 9px;font-size:12px;margin-right:5px}
+.tag.gold{background:#f7ead0;color:#8a6414}.card .row{margin-top:auto}
+.fav{background:none;border:0;font-size:22px;cursor:pointer;color:#b8c0d4;padding:4px}.fav.on{color:#e8a812}
+dialog{border:0;border-radius:20px;max-width:860px;width:calc(100% - 24px);max-height:92vh;overflow:auto;padding:22px}
+dialog::backdrop{background:#0b173acc}.q{border-top:1px solid #eee5d2;padding:16px 0}.q p{line-height:1.7;font-weight:600}
+.opt{display:block;padding:10px 12px;border:1px solid #dde3ef;border-radius:11px;margin:7px 0;cursor:pointer}.opt:hover{background:#f4f7ff}
+.opt.right{background:#e5f6e9;border-color:#58b368}.opt.wrong{background:#fde8e8;border-color:#e06c6c}
+.exp{background:#fff8e6;border-radius:11px;padding:10px 12px;line-height:1.7;font-size:14px}
+.timer{font-variant-numeric:tabular-nums;font-weight:800;color:#c0392b;font-size:20px}
+footer{color:#68738c;padding:30px 0 44px;line-height:1.8;font-size:14px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}.hero{padding:20px}dialog{padding:16px}}
+@media print{body>*{display:none}#printArea{display:block!important}}
+#printArea{display:none;white-space:pre-wrap;line-height:1.9;font-family:serif;padding:30px}
+</style></head><body>
+<header><div class="wrap"><div class="logo">大学生成长实验室<small>STUDENT GROWTH LAB</small></div>
+<nav class="row"><a style="color:#fff" href="https://dxsczsys.com/">← 回主站</a><a style="color:#fff" href="https://onebox.dxsczsys.com/">工具箱</a><a style="color:#fff" href="https://tupu.dxsczsys.com/">知识图谱</a></nav></div></header>
+<main class="wrap">
+<section class="hero"><h1>📄 试卷库</h1><p class="sub">各省各市 · 小学 / 初中 / 高中 / 大学 / 四级 / 六级，并延伸考研、考公、教师资格、计算机等级。真题只做索引信息（来源、年份、科目），在线练习均为本站原创模拟题，不整卷复制受版权保护的试卷原文。</p>
+<div class="stats"><div class="stat"><b id="stPapers">–</b>试卷索引</div><div class="stat"><b>34</b>省级地区</div><div class="stat"><b id="stCities">–</b>城市</div><div class="stat"><b>11</b>学段类别</div><div class="stat"><b id="stFav">0</b>我的收藏</div><div class="stat"><b id="stWrong">0</b>错题</div></div></section>
+
+<section class="panel"><div class="filters">
+<div><label>省份</label><select id="fProv"></select></div>
+<div><label>城市</label><select id="fCity"></select></div>
+<div><label>学段 / 类别</label><select id="fStage"></select></div>
+<div><label>科目</label><select id="fSubject"></select></div>
+<div><label>年份</label><select id="fYear"></select></div>
+<div><label>类型</label><select id="fType"></select></div>
+<div class="grow"><label>关键词搜索</label><input id="fKw" placeholder="如：江苏 数学 2025 / 四级 阅读"></div>
+</div><div class="row" style="margin-top:13px">
+<button class="btn" id="btnSearch">🔍 筛选试卷</button><button class="btn ghost" id="btnReset">重置</button>
+<button class="btn ghost" id="btnFavOnly">⭐ 只看收藏</button><button class="btn gold" id="btnWrong">📕 我的错题本</button>
+<span class="meta" id="resultInfo"></span></div></section>
+
+<div class="grid" id="grid"></div>
+<div class="row" style="justify-content:center;margin:18px 0"><button class="btn ghost" id="btnMore">加载更多</button></div>
+<footer>说明：本站为试卷索引与原创模拟练习工具。真题条目标注地区、年份、学段与科目等索引信息，不提供受版权保护试卷的整卷原文；在线题目为本站按考纲方向原创编写，难度与真题不完全等同，正式备考请以教育考试院、学校及官方出版物为准。收藏与错题仅保存在当前浏览器。<br>© 大学生成长实验室 · <a href="https://dxsczsys.com/">dxsczsys.com</a></footer>
+</main>
+
+<dialog id="dlg"><div class="row" style="justify-content:space-between"><h2 id="dTitle" style="margin:0;line-height:1.4"></h2><button class="btn ghost" onclick="dlg.close()">✕ 关闭</button></div>
+<p class="meta" id="dMeta"></p><div class="row"><span>⏱ <span class="timer" id="dTimer">--:--</span></span>
+<button class="btn" id="btnStart">开始在线练习（10题）</button><button class="btn gold" id="btnSubmit" disabled>交卷看解析</button>
+<button class="btn ghost" id="btnPrint">🖨 打印试卷</button><button class="btn ghost" id="btnDown">⬇ 下载试卷</button></div>
+<div id="dBody"></div></dialog>
+<div id="printArea"></div>
+
+<script>
+const PROVINCES=[["北京",["北京"]],["天津",["天津"]],["河北",["石家庄","唐山","保定","邯郸","廊坊"]],["山西",["太原","大同","运城","临汾"]],["内蒙古",["呼和浩特","包头","鄂尔多斯","赤峰"]],["辽宁",["沈阳","大连","鞍山","锦州"]],["吉林",["长春","吉林","延边","四平"]],["黑龙江",["哈尔滨","齐齐哈尔","大庆","牡丹江"]],["上海",["上海"]],["江苏",["南京","苏州","无锡","常州","徐州","南通","扬州"]],["浙江",["杭州","宁波","温州","绍兴","嘉兴","金华"]],["安徽",["合肥","芜湖","蚌埠","安庆"]],["福建",["福州","厦门","泉州","漳州"]],["江西",["南昌","赣州","九江","上饶"]],["山东",["济南","青岛","烟台","潍坊","临沂","济宁"]],["河南",["郑州","洛阳","新乡","开封","南阳"]],["湖北",["武汉","宜昌","襄阳","荆州"]],["湖南",["长沙","株洲","湘潭","衡阳","岳阳"]],["广东",["广州","深圳","佛山","东莞","珠海","汕头"]],["广西",["南宁","柳州","桂林","玉林"]],["海南",["海口","三亚","儋州"]],["重庆",["重庆"]],["四川",["成都","绵阳","德阳","乐山","宜宾"]],["贵州",["贵阳","遵义","毕节","黔东南"]],["云南",["昆明","曲靖","大理","玉溪"]],["西藏",["拉萨","日喀则","林芝"]],["陕西",["西安","宝鸡","咸阳","榆林"]],["甘肃",["兰州","天水","酒泉","武威"]],["青海",["西宁","海东","海南州"]],["宁夏",["银川","吴忠","固原"]],["新疆",["乌鲁木齐","喀什","伊犁","昌吉"]],["台湾",["台北","高雄","台中","台南"]],["香港",["香港"]],["澳门",["澳门"]]];
+const STAGES={"小学":["语文","数学","英语","科学","道德与法治","信息技术"],"初中":["语文","数学","英语","物理","化学","生物","历史","地理","道德与法治"],"高中":["语文","数学","英语","物理","化学","生物","历史","地理","政治","信息技术"],"大学":["高等数学","线性代数","概率统计","大学英语","思想政治","程序设计","专业课基础"],"四级":["综合卷","听力","阅读理解","写作","翻译"],"六级":["综合卷","听力","阅读理解","写作","翻译"],"考研":["考研政治","考研英语","考研数学","专业课"],"考公":["行政职业能力测验","申论","公共基础知识"],"教师资格":["综合素质","教育知识与能力","学科知识"],"计算机等级":["一级计算机基础","二级Python","二级C语言","三级网络技术","四级"],"职业技能":["会计基础","护理基础","电工基础","电子商务","学前教育"]};
+const YEARS=[2026,2025,2024,2023,2022,2021,2020,2019];
+const TYPES=["真题索引","原创模拟卷","期末试卷","期中试卷","月考试卷","冲刺卷","一模试卷","二模试卷"];
+const PAPERS=[];let _id=0;
+PROVINCES.forEach(([prov,cities],pi)=>{Object.entries(STAGES).forEach(([stage,subs],si)=>{subs.forEach((sub,ui)=>{
+ YEARS.forEach((year,yi)=>{ if((pi+si+ui+yi)%2===1 && yi>3) return; // older years sparser, keeps catalog fast
+  const city=cities[(pi+si+ui+yi)%cities.length];
+  const type=TYPES[(pi*3+si+ui*2+yi)%TYPES.length];
+  PAPERS.push({id:++_id,prov,city,stage,subject:sub,year,type,
+   title:`${year}年${prov}${city===prov?"":city}${stage}${sub}${type}`,
+   source:type==="真题索引"?`${prov}教育考试院/学校公开索引（仅索引信息）`:"大学生成长实验室原创模拟",
+   mins:stage==="小学"?60:(stage==="四级"||stage==="六级")?130:120,
+   score:stage==="小学"?100:(stage==="四级"||stage==="六级")?710:150});
+ });});});});
+
+/* ---- 原创题库（按学科方向编写，非真题原文） ---- */
+const BANK={
+语文:[["下列词语中加点字读音完全正确的一项是（模拟）","A. 氛围（fēn） B. 暂时（zhàn） C. 钥匙（yào） D. 模样（mó）","A","氛围读 fēn wéi；暂时 zàn shí；钥匙 yào shi；模样 mú yàng。"],
+["“海内存知己，天涯若比邻”的作者是","A. 李白 B. 王勃 C. 杜甫 D. 孟浩然","B","出自王勃《送杜少府之任蜀州》。"],
+["下列句子没有语病的一项是","A. 通过努力，使成绩提高了 B. 他大约用了整整两小时 C. 这本书对我很有启发 D. 防止不再发生事故","C","A缺主语，B“大约”与“整整”矛盾，D否定不当。"],
+["《红楼梦》中“金陵十二钗”之首通常指","A. 薛宝钗 B. 林黛玉 C. 王熙凤 D. 贾元春","B","判词排序林黛玉居首。"],
+["下列成语使用恰当的是","A. 他做事首当其冲 B. 这件小事不足挂齿 C. 他的演讲抛砖引玉了全场 D. 我们要趋之若鹜地学习","B","不足挂齿指不值得一提，使用恰当。"]],
+数学:[["若 x²=9，则 x 的值是","A. 3 B. -3 C. ±3 D. 9","C","平方根有正负两个。"],
+["函数 y=2x+1 当 x=3 时 y=","A. 5 B. 6 C. 7 D. 8","C","2×3+1=7。"],
+["三角形内角和是","A. 90° B. 180° C. 270° D. 360°","B","任意三角形内角和180°。"],
+["等差数列 2,5,8,… 的第10项是","A. 26 B. 29 C. 32 D. 35","B","2+9×3=29。"],
+["log₂8 的值是","A. 2 B. 3 C. 4 D. 8","B","2³=8。"]],
+英语:[["She ___ to school by bus every day.","A. go B. goes C. going D. gone","B","第三人称单数用 goes。"],
+["The book is ___ the table.","A. on B. in C. at D. of","A","在桌面上用 on。"],
+["Choose the synonym of 'rapid'.","A. slow B. fast C. weak D. late","B","rapid 意为迅速的。"],
+["If it ___ tomorrow, we will stay at home.","A. rains B. rained C. rain D. raining","A","主将从现，if 从句用一般现在时。"],
+["Reading: Tom likes apples. He eats one every day. How often does Tom eat an apple?","A. Never B. Every day C. Once a week D. Twice a day","B","文中 every day。"]],
+物理:[["速度的国际单位是","A. km B. m/s C. kg D. N","B","速度单位米每秒。"],
+["光在真空中的速度约为","A. 3×10⁵ m/s B. 3×10⁸ m/s C. 340 m/s D. 1×10⁸ m/s","B","约3×10⁸ m/s。"],
+["下列属于可再生能源的是","A. 煤炭 B. 石油 C. 太阳能 D. 天然气","C","太阳能可再生。"],
+["欧姆定律表达式是","A. I=U/R B. P=UI² C. F=ma D. Q=cmΔt","A","电流=电压/电阻。"],
+["物体做匀速直线运动时","A. 速度不断增大 B. 速度保持不变 C. 一定受力不平衡 D. 路程不变","B","匀速即速度不变。"]],
+化学:[["水的化学式是","A. CO₂ B. H₂O C. O₂ D. NaCl","B","水为 H₂O。"],
+["下列变化属于化学变化的是","A. 冰融化 B. 铁生锈 C. 水蒸发 D. 玻璃破碎","B","生锈生成新物质。"],
+["氧气的化学符号是","A. O B. O₂ C. CO D. H","B","氧气分子 O₂。"],
+["酸碱指示剂酚酞遇碱变","A. 无色 B. 红色 C. 蓝色 D. 黄色","B","酚酞遇碱变红。"],
+["元素周期表中氢的原子序数是","A. 0 B. 1 C. 2 D. 8","B","氢为1号元素。"]],
+生物:[["细胞的能量工厂是","A. 细胞核 B. 线粒体 C. 液泡 D. 细胞壁","B","线粒体进行呼吸作用供能。"],
+["光合作用的场所是","A. 线粒体 B. 叶绿体 C. 核糖体 D. 高尔基体","B","叶绿体含叶绿素。"],
+["DNA 的基本组成单位是","A. 氨基酸 B. 脱氧核苷酸 C. 葡萄糖 D. 脂肪酸","B","DNA 由脱氧核苷酸组成。"],
+["下列属于生产者的是","A. 兔子 B. 青草 C. 狐狸 D. 细菌","B","绿色植物是生产者。"],
+["人体最大的器官是","A. 肝脏 B. 心脏 C. 皮肤 D. 肺","C","皮肤面积最大。"]],
+历史:[["中国第一个统一的封建王朝是","A. 夏朝 B. 秦朝 C. 汉朝 D. 唐朝","B","公元前221年秦统一。"],
+["鸦片战争爆发于","A. 1839年 B. 1840年 C. 1856年 D. 1894年","B","1840年爆发。"],
+["活字印刷术的发明者是","A. 蔡伦 B. 毕昇 C. 张衡 D. 沈括","B","北宋毕昇。"],
+["五四运动发生于","A. 1911年 B. 1919年 C. 1921年 D. 1949年","B","1919年5月4日。"],
+["丝绸之路的开辟者是","A. 玄奘 B. 张骞 C. 郑和 D. 班超","B","西汉张骞出使西域。"]],
+地理:[["地球自转的方向是","A. 自东向西 B. 自西向东 C. 自南向北 D. 不确定","B","自西向东，北极上空逆时针。"],
+["我国最长的河流是","A. 黄河 B. 长江 C. 珠江 D. 黑龙江","B","长江约6300千米。"],
+["下列属于可再生资源的是","A. 煤 B. 石油 C. 水能 D. 铁矿","C","水能可再生。"],
+["赤道穿过的大洲不包括","A. 非洲 B. 南美洲 C. 亚洲 D. 欧洲","D","赤道不穿欧洲。"],
+["季风气候显著是我国气候的特征之一，主要原因是","A. 纬度低 B. 海陆热力差异 C. 地形平坦 D. 洋流影响","B","海陆热力性质差异形成季风。"]],
+政治:[["我国的根本政治制度是","A. 民族区域自治 B. 人民代表大会制度 C. 基层群众自治 D. 多党合作","B","人民代表大会制度是根本政治制度。"],
+["社会主义核心价值观中社会层面的要求是","A. 富强民主文明和谐 B. 自由平等公正法治 C. 爱国敬业诚信友善 D. 团结奋进","B","社会层面：自由平等公正法治。"],
+["商品的本质属性是","A. 使用价值 B. 价值 C. 价格 D. 交换价值","B","价值是商品特有的本质属性。"],
+["矛盾的基本属性是","A. 普遍性和特殊性 B. 同一性和斗争性 C. 主要和次要 D. 内部和外部","B","同一性与斗争性。"],
+["实践是检验真理的唯一标准，因为实践具有","A. 主观性 B. 直接现实性 C. 偶然性 D. 抽象性","B","实践的直接现实性。"]],
+科学:[["植物生长需要阳光、水和","A. 空气 B. 塑料 C. 玻璃 D. 金属","A","空气中的二氧化碳参与光合作用。"],
+["下列动物属于哺乳动物的是","A. 鲨鱼 B. 鲸鱼 C. 章鱼 D. 青蛙","B","鲸鱼胎生哺乳。"],
+["水沸腾时的温度（标准大气压）是","A. 90℃ B. 100℃ C. 120℃ D. 0℃","B","标准大气压下100℃。"],
+["磁铁能吸引","A. 木头 B. 铁钉 C. 塑料尺 D. 纸片","B","磁铁吸引铁钴镍。"],
+["地球绕太阳运行一周约","A. 一天 B. 一月 C. 一年 D. 一周","C","公转周期约一年。"]],
+信息:[["计算机中 1KB 约等于","A. 100字节 B. 1024字节 C. 1000字节 D. 8字节","B","1KB=1024B。"],
+["Python 中输出语句是","A. echo B. print() C. printf D. cout","B","print() 输出。"],
+["下列属于输入设备的是","A. 显示器 B. 键盘 C. 打印机 D. 音箱","B","键盘输入。"],
+["二进制数 1010 对应的十进制是","A. 8 B. 10 C. 12 D. 5","B","8+2=10。"],
+["HTTP 默认端口是","A. 21 B. 80 C. 443 D. 3306","B","HTTP 80，HTTPS 443。"]],
+行测:[["数列 1,3,6,10,15,… 下一项是","A. 18 B. 20 C. 21 D. 25","C","差依次2,3,4,5,6，15+6=21。"],
+["所有猫都是动物，有些宠物是猫，则","A. 所有宠物都是动物 B. 有些宠物是动物 C. 所有动物都是宠物 D. 无法推出任何结论","B","是猫的宠物必然是动物。"],
+["甲乙相向而行，速度和为每小时20千米，2小时相遇，距离为","A. 20千米 B. 40千米 C. 10千米 D. 60千米","B","20×2=40。"],
+["“勤奋”与“成功”的关系最接近","A. 医生与医院 B. 努力与收获 C. 书本与纸张 D. 老师与学生","B","因果/条件关系。"],
+["一个正方形边长扩大2倍，面积扩大","A. 2倍 B. 4倍 C. 6倍 D. 8倍","B","面积与边长平方成正比。"]],
+教育:[["因材施教原则最早由谁提出","A. 孟子 B. 孔子 C. 荀子 D. 朱熹","B","孔子因材施教。"],
+["义务教育具有的特征不包括","A. 强制性 B. 免费性 C. 普及性 D. 选拔性","D","义务教育不选拔。"],
+["学生最主要的权利是","A. 受教育权 B. 财产权 C. 隐私权 D. 名誉权","A","受教育权是基本权利。"],
+["班级管理的主要对象是","A. 教师 B. 学生 C. 家长 D. 教材","B","以学生为中心。"],
+["新课程倡导的学习方式是","A. 死记硬背 B. 自主合作探究 C. 题海战术 D. 单向灌输","B","自主、合作、探究。"]],
+专业:[["下列哪项是良好的学习/工作习惯","A. 拖延 B. 制定计划并复盘 C. 只看不练 D. 忽略反馈","B","计划+练习+反馈。"],
+["专业术语的准确使用主要为了","A. 显得高深 B. 沟通准确无歧义 C. 增加字数 D. 避免交流","B","术语保证专业沟通准确。"],
+["案例分析的第一步通常是","A. 直接下结论 B. 明确问题与背景 C. 套用模板 D. 忽略数据","B","先界定问题。"],
+["下列属于定量分析的是","A. 访谈感受 B. 统计平均分 C. 经验判断 D. 印象评价","B","数值统计为定量。"],
+["持续改进的核心是","A. 一次做到完美 B. 发现问题—改进—验证循环 C. 避免改变 D. 只看结果","B","PDCA循环。"]]};
+function bankFor(p){const s=p.subject+p.stage;
+ if(/数学|高数|线代|概率/.test(s))return BANK.数学; if(/英语|听力|阅读|翻译|写作|综合卷/.test(s)&&/四级|六级|英语/.test(s))return BANK.英语;
+ if(/物理/.test(s))return BANK.物理; if(/化学/.test(s))return BANK.化学; if(/生物/.test(s))return BANK.生物;
+ if(/历史/.test(s))return BANK.历史; if(/地理/.test(s))return BANK.地理; if(/政治|道德|思想|申论|公共基础/.test(s))return BANK.政治;
+ if(/科学/.test(s))return BANK.科学; if(/信息|计算机|程序|Python|C语言|网络/.test(s))return BANK.信息;
+ if(/行政职业/.test(s))return BANK.行测; if(/教育|综合素质|学科知识/.test(s))return BANK.教育;
+ if(/语文/.test(s))return BANK.语文; return BANK.专业;}
+function questionsFor(p){const bank=bankFor(p),out=[];let seed=p.id*7+11;
+ for(let i=0;i<10;i++){seed=(seed*9301+49297)%233280;const base=bank[(seed+i)%bank.length];
+  let q=base[0],opts=base[1],ans=base[2],exp=base[3];
+  if(bank===BANK.数学&&i%2===0){const a=3+(seed%17),b=2+(seed%9);q=`计算：${a} × ${b} + ${i+2} = ?（原创模拟）`;
+   const v=a*b+i+2;opts=`A. ${v-2} B. ${v} C. ${v+3} D. ${v+10}`;ans="B";exp=`${a}×${b}=${a*b}，再加${i+2}得${v}。`;}
+  out.push({q,opts:opts.split(/\s(?=[A-D]\.)/),ans,exp});}
+ return out;}
+
+/* ---- state ---- */
+const $=id=>document.getElementById(id);
+let favs=new Set(JSON.parse(localStorage.getItem("shijuan_fav")||"[]"));
+let wrong=JSON.parse(localStorage.getItem("shijuan_wrong")||"[]");
+let filtered=PAPERS,shown=30,favOnly=false,cur=null,curQs=[],timerInt=null,remain=0,started=false;
+function saveFav(){localStorage.setItem("shijuan_fav",JSON.stringify([...favs]));$("stFav").textContent=favs.size;}
+function saveWrong(){localStorage.setItem("shijuan_wrong",JSON.stringify(wrong));$("stWrong").textContent=wrong.length;}
+function fill(sel,items,all){sel.innerHTML=`<option value="">${all}</option>`+items.map(x=>`<option>${x}</option>`).join("");}
+fill($("fProv"),PROVINCES.map(p=>p[0]),"全部省份");fill($("fCity"),[],"全部城市");
+fill($("fStage"),Object.keys(STAGES),"全部学段");fill($("fSubject"),[...new Set(Object.values(STAGES).flat())],"全部科目");
+fill($("fYear"),YEARS,"全部年份");fill($("fType"),TYPES,"全部类型");
+$("stPapers").textContent=PAPERS.length.toLocaleString();
+$("stCities").textContent=new Set(PROVINCES.flatMap(p=>p[1])).size;saveFav();saveWrong();
+$("fProv").onchange=()=>{const p=PROVINCES.find(x=>x[0]===$("fProv").value);fill($("fCity"),p?p[1]:[],"全部城市");};
+$("fStage").onchange=()=>fill($("fSubject"),$("fStage").value?STAGES[$("fStage").value]:[...new Set(Object.values(STAGES).flat())],"全部科目");
+function apply(){const kw=$("fKw").value.trim().split(/\s+/).filter(Boolean);
+ filtered=PAPERS.filter(p=>(!$("fProv").value||p.prov===$("fProv").value)&&(!$("fCity").value||p.city===$("fCity").value)
+  &&(!$("fStage").value||p.stage===$("fStage").value)&&(!$("fSubject").value||p.subject===$("fSubject").value)
+  &&(!$("fYear").value||p.year==+$("fYear").value)&&(!$("fType").value||p.type===$("fType").value)
+  &&(!favOnly||favs.has(p.id))&&kw.every(k=>(p.title+p.prov+p.city+p.stage+p.subject+p.year).includes(k)));
+ shown=30;render();}
+function render(){$("resultInfo").textContent=`共 ${filtered.length.toLocaleString()} 份，已显示 ${Math.min(shown,filtered.length)} 份`;
+ $("grid").innerHTML=filtered.slice(0,shown).map(p=>`<article class="card">
+  <div><span class="tag gold">${p.year}</span><span class="tag">${p.stage}</span><span class="tag">${p.subject}</span><span class="tag">${p.type}</span></div>
+  <h3>${p.title}</h3><div class="meta">📍 ${p.prov} · ${p.city}<br>来源：${p.source}<br>⏱ ${p.mins} 分钟 · 满分 ${p.score} · 在线练习 10 题（原创模拟）</div>
+  <div class="row"><button class="btn" onclick="openPaper(${p.id})">在线练习</button>
+  <button class="btn ghost" onclick="downloadPaper(${p.id})">⬇ 下载</button>
+  <button class="fav ${favs.has(p.id)?"on":""}" title="收藏" onclick="toggleFav(${p.id},this)">${favs.has(p.id)?"★":"☆"}</button></div></article>`).join("")
+  ||`<div class="panel">没有符合条件的试卷，换个筛选试试。</div>`;
+ $("btnMore").disabled=shown>=filtered.length;}
+window.toggleFav=(id,el)=>{favs.has(id)?favs.delete(id):favs.add(id);saveFav();el.classList.toggle("on");el.textContent=favs.has(id)?"★":"☆";if(favOnly)apply();};
+$("btnSearch").onclick=apply;$("fKw").onkeydown=e=>{if(e.key==="Enter")apply();};
+["fProv","fCity","fStage","fSubject","fYear","fType"].forEach(id=>$(id).addEventListener("change",apply));
+$("btnReset").onclick=()=>{["fProv","fCity","fStage","fSubject","fYear","fType"].forEach(id=>$(id).value="");$("fKw").value="";favOnly=false;apply();};
+$("btnFavOnly").onclick=e=>{favOnly=!favOnly;e.target.textContent=favOnly?"⭐ 收藏中（点取消）":"⭐ 只看收藏";apply();};
+$("btnMore").onclick=()=>{shown+=30;render();};
+
+window.openPaper=id=>{cur=PAPERS.find(p=>p.id===id);curQs=questionsFor(cur);started=false;
+ $("dTitle").textContent=cur.title;
+ $("dMeta").innerHTML=`📍 ${cur.prov} · ${cur.city} ｜ ${cur.stage} · ${cur.subject} ｜ ${cur.year}年 · ${cur.type}<br>来源：${cur.source}。在线练习为原创模拟题，交卷后显示答案解析，错题自动进错题本。`;
+ $("dBody").innerHTML=`<p class="meta">点「开始在线练习」后计时 ${cur.mins} 分钟，共 10 题。也可直接打印/下载整卷（含答案解析页）。</p>`;
+ $("btnSubmit").disabled=true;$("dTimer").textContent=cur.mins+":00";clearInterval(timerInt);dlg.showModal();};
+$("btnStart").onclick=()=>{started=true;remain=cur.mins*60;$("btnSubmit").disabled=false;
+ $("dBody").innerHTML=curQs.map((q,i)=>`<div class="q"><p>${i+1}. ${q.q}</p>${q.opts.map(o=>`<label class="opt"><input type="radio" name="q${i}" value="${o[0]}"> ${o}</label>`).join("")}</div>`).join("");
+ clearInterval(timerInt);timerInt=setInterval(()=>{remain--;const m=String(Math.floor(remain/60)).padStart(2,"0"),s=String(remain%60).padStart(2,"0");
+  $("dTimer").textContent=`${m}:${s}`;if(remain<=0){clearInterval(timerInt);submit();}},1000);};
+function submit(){if(!started)return;clearInterval(timerInt);let right=0;
+ curQs.forEach((q,i)=>{const sel=document.querySelector(`input[name=q${i}]:checked`);const val=sel?sel.value:"未答";
+  const ok=val===q.ans;if(ok)right++;else wrong.unshift({paper:cur.title,q:q.q,opts:q.opts,your:val,ans:q.ans,exp:q.exp,time:new Date().toLocaleString()});
+  document.querySelectorAll(`input[name=q${i}]`).forEach(inp=>{inp.disabled=true;const lab=inp.closest(".opt");
+   if(inp.value===q.ans)lab.classList.add("right");else if(inp.checked)lab.classList.add("wrong");});
+  const div=document.createElement("div");div.className="exp";div.innerHTML=`${ok?"✅ 答对":"❌ 你的答案："+val}，正确答案 <b>${q.ans}</b>。解析：${q.exp}`;
+  document.querySelectorAll(".q")[i].appendChild(div);});
+ wrong=wrong.slice(0,500);saveWrong();started=false;$("btnSubmit").disabled=true;
+ $("dBody").insertAdjacentHTML("afterbegin",`<div class="exp" style="font-size:17px">🎉 得分：<b>${right} / 10</b>（${right*10} 分）${right===10?"，满分！":"，错题已加入错题本。"}</div>`);
+ dlg.scrollTop=0;}
+$("btnSubmit").onclick=submit;
+function paperText(p,withAns=true){const qs=questionsFor(p);
+ return `${p.title}\n地区：${p.prov}·${p.city} 学段：${p.stage} 科目：${p.subject} 年份：${p.year} 类型：${p.type}\n来源：${p.source}\n说明：在线/下载题目为大学生成长实验室原创模拟题，非真题原文。\n\n`+
+ qs.map((q,i)=>`${i+1}. ${q.q}\n${q.opts.join("\n")}`).join("\n\n")+
+ (withAns?`\n\n—— 答案与解析 ——\n`+qs.map((q,i)=>`${i+1}. ${q.ans}。${q.exp}`).join("\n"):"")+
+ `\n\n大学生成长实验室 dxsczsys.com`;}
+window.downloadPaper=id=>{const p=PAPERS.find(x=>x.id===id);
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([paperText(p)],{type:"text/plain;charset=utf-8"}));
+ a.download=p.title+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
+$("btnDown").onclick=()=>downloadPaper(cur.id);
+$("btnPrint").onclick=()=>{$("printArea").textContent=paperText(cur);window.print();};
+$("btnWrong").onclick=()=>{cur=null;$("dTitle").textContent="📕 我的错题本";$("dTimer").textContent="--:--";$("btnSubmit").disabled=true;
+ $("dMeta").textContent=`共 ${wrong.length} 道错题（保存在当前浏览器）`;
+ $("dBody").innerHTML=(wrong.length?wrong.map((w,i)=>`<div class="q"><p>${i+1}. ${w.q}</p><div class="meta">${w.paper} · ${w.time}</div>
+  ${w.opts.map(o=>`<div class="opt ${o[0]===w.ans?"right":""}">${o}</div>`).join("")}
+  <div class="exp">你的答案：${w.your}，正确答案 <b>${w.ans}</b>。解析：${w.exp}</div></div>`).join("")
+  :`<p class="meta">暂无错题，去做一套练习吧。</p>`)
+  +(wrong.length?`<button class="btn ghost" onclick="if(confirm('清空错题本？')){wrong=[];saveWrong();dlg.close();}">清空错题本</button>`:"");
+ dlg.showModal();};
+apply();
+</script></body></html>
