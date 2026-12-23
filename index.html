@@ -882,7 +882,7 @@ html body.glass.unified[data-site="shijuan"][data-site] > header:first-of-type n
  html body.glass.unified[data-site="word"][data-site] #cats button{min-height:37px!important;padding:5px 8px!important}
  html body.glass.unified[data-site="word"][data-site] #cats{gap:5px!important}
 }
-</style></head><body data-site="shijuan" class="glass unified light">
+</style><link rel="manifest" href="./app.webmanifest"><link rel="apple-touch-icon" href="./icon192.png"><link rel="stylesheet" href="./ui.css"><script defer src="./app.js"></script></head><body data-site="shijuan" class="glass unified light">
 <header><div class="wrap"><div class="logo">大学生成长实验室<small>STUDENT GROWTH LAB</small></div>
 <nav class="row"><a style="color:#fff" href="https://dxsczsys.com/">← 回主站</a><a style="color:#fff" href="https://onebox.dxsczsys.com/">工具箱</a><a style="color:#fff" href="https://tupu.dxsczsys.com/">知识图谱</a></nav></div></header>
 <main class="wrap">
@@ -994,8 +994,9 @@ const $=id=>document.getElementById(id);
 let favs=new Set(JSON.parse(localStorage.getItem("paperBookmarksV2")||"[]"));
 let wrong=JSON.parse(localStorage.getItem("shijuan_wrong")||"[]");
 let filtered=PAPERS,shown=30,favOnly=false,cur=null,curQs=[],timerInt=null,remain=0,started=false;
-function saveFav(){localStorage.setItem("paperBookmarksV2",JSON.stringify([...favs]));$("stFav").textContent=favs.size;}
-function saveWrong(){localStorage.setItem("shijuan_wrong",JSON.stringify(wrong));$("stWrong").textContent=wrong.length;}
+window.dxSummary=()=>[favs.size,wrong.length];
+function saveFav(){window.dxStats?.(window.dxSummary());localStorage.setItem("paperBookmarksV2",JSON.stringify([...favs]));$("stFav").textContent=favs.size;}
+function saveWrong(){window.dxStats?.(window.dxSummary());localStorage.setItem("shijuan_wrong",JSON.stringify(wrong));$("stWrong").textContent=wrong.length;}
 function fill(sel,items,all){sel.innerHTML=`<option value="">${all}</option>`+items.map(x=>`<option>${x}</option>`).join("");}
 fill($("fProv"),PROVINCES.map(p=>p[0]),"全部省份");fill($("fCity"),[],"全部城市");
 fill($("fStage"),Object.keys(STAGES),"全部学段");fill($("fSubject"),[...new Set(Object.values(STAGES).flat())],"全部科目");
@@ -1018,7 +1019,7 @@ function render(){
  $('btnMore').hidden=shown>=filtered.length
 }
 function star(k){favs.has(k)?favs.delete(k):favs.add(k);saveFav();render()}
-function resetAll(stage=''){for(const id of ['fProv','fCity','fStage','fSubject','fYear','fType'])$(id).value='';$('fKw').value='';$('fStage').value=stage;$('fProv').onchange();$('fStage').onchange();favOnly=false;apply()}
+function resetAll(stage=''){if(stage)window.dxVisit?.(stage);for(const id of ['fProv','fCity','fStage','fSubject','fYear','fType'])$(id).value='';$('fKw').value='';$('fStage').value=stage;$('fProv').onchange();$('fStage').onchange();favOnly=false;apply()}
 $('btnReset').onclick=()=>resetAll();$('btnSearch').onclick=()=>{apply();$('grid').scrollIntoView({block:'start'})};
 $('shortcuts').replaceChildren(...['',...Object.keys(STAGES)].map(k=>{const b=document.createElement('button');b.dataset.stage=k;b.textContent=k||'全部';b.onclick=()=>resetAll(k);return b}));
 for(const id of ['fProv','fCity','fStage','fSubject','fYear','fType'])$(id).addEventListener('change',apply);
@@ -1027,7 +1028,8 @@ $('btnFavOnly').onclick=()=>{const was=favOnly;resetAll();favOnly=!was;apply()};
 function questionsFor(p){return BANK[p.subject].map(([q,s,ans,exp])=>({q,opts:s.split(/\s(?=[A-D]\.)/),ans,exp}))}
 const dlg=$('dlg');
 dlg.onclose=()=>{clearInterval(timerInt);started=false;for(const id of ['btnStart','btnDown','btnPrint','btnSubmit','dTimer'])$(id).hidden=false};
-window.openPaper=id=>{cur=PAPERS.find(p=>p.id===id);curQs=questionsFor(cur);started=false;
+window.dxHasPaper=id=>PAPERS.some(p=>p.id===id);
+ window.openPaper=id=>{if(id>0)window.dxPaper?.(id);cur=PAPERS.find(p=>p.id===id);curQs=questionsFor(cur);started=false;
  $("dTitle").textContent=cur.title;
  $("dMeta").innerHTML=`📍 ${cur.prov} ｜ ${cur.stage} · ${cur.subject} ｜ ${cur.year}年 · ${cur.type}<br>来源：${cur.source}。在线练习为原创模拟题，交卷后显示答案解析，错题自动进错题本。`;
  $("dBody").innerHTML=`<p class="meta">点「开始在线练习」后计时 ${cur.mins} 分钟，共 5 题。也可直接打印/下载整卷（含答案解析页）。</p>`;
@@ -1052,7 +1054,7 @@ function paperText(p,withAns=true){const qs=questionsFor(p);
  qs.map((q,i)=>`${i+1}. ${q.q}\n${q.opts.join("\n")}`).join("\n\n")+
  (withAns?`\n\n—— 答案与解析 ——\n`+qs.map((q,i)=>`${i+1}. ${q.ans}。${q.exp}`).join("\n"):"")+
  `\n\n大学生成长实验室 dxsczsys.com`;}
-window.downloadPaper=id=>{const p=PAPERS.find(x=>x.id===id);
+window.downloadPaper=id=>{if(id>0)window.dxDownload?.(id);const p=PAPERS.find(x=>x.id===id);
  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([paperText(p)],{type:"text/plain;charset=utf-8"}));
  a.download=p.title+".txt";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);};
 $("btnDown").onclick=()=>downloadPaper(cur.id);
@@ -1060,10 +1062,18 @@ $("btnPrint").onclick=()=>{$("printArea").textContent=paperText(cur);window.prin
 $("btnWrong").onclick=()=>{cur=null;for(const id of ["btnStart","btnDown","btnPrint","btnSubmit","dTimer"])$(id).hidden=true;$("dTitle").textContent="错题本";$("dTimer").textContent="--:--";$("btnSubmit").disabled=true;
  $("dMeta").textContent=`共 ${wrong.length} 道错题（保存在当前浏览器）`;
  $("dBody").innerHTML=(wrong.length?wrong.map((w,i)=>`<div class="q"><p>${i+1}. ${w.q}</p><div class="meta">${w.paper} · ${w.time}</div>
-  ${w.opts.map(o=>`<div class="opt ${o[0]===w.ans?"right":""}">${o}</div>`).join("")}
-  <div class="exp">你的答案：${w.your}，正确答案 <b>${w.ans}</b>。解析：${w.exp}</div></div>`).join("")
+  ${w.opts.map((o,j)=>`<button type="button" class="opt dxRetry" data-row="${i}" data-choice="${j}">${o}</button>`).join("")}
+  <div class="exp" hidden>你的答案：${w.your}，正确答案 <b>${w.ans}</b>。解析：${w.exp}</div></div>`).join("")
   :`<p class="meta">暂无错题，去做一套练习吧。</p>`)
   +(wrong.length?`<button class="btn ghost" onclick="if(confirm('清空错题本？')){wrong=[];saveWrong();dlg.close();}">清空错题本</button>`:"");
+ $("dBody").querySelectorAll(".dxRetry").forEach(b=>b.onclick=()=>{
+ const w=wrong[+b.dataset.row],correct=w.opts[+b.dataset.choice][0]===w.ans;
+ const box=b.closest(".q");
+ box.querySelectorAll(".dxRetry").forEach(x=>{x.classList.remove("right","wrong");x.setAttribute("aria-pressed",x===b)});
+ b.classList.add(correct?"right":"wrong");
+ const exp=box.querySelector(".exp");exp.hidden=false;
+ exp.textContent=(correct?"本次答对。":"再想想。")+"上次选择 "+w.your+"，正确答案 "+w.ans+"。"+w.exp
+ });
  dlg.showModal();};
 apply();
 </script><div id="site-policy" style="max-width:900px;margin:24px auto;padding:16px;font-size:13px;line-height:1.8;color:#64748b;text-align:center"><a href="#" onclick="document.getElementById('policy-modal').style.display='block';return false" style="color:#2563eb">隐私政策</a> · <a href="#" onclick="document.getElementById('terms-modal').style.display='block';return false" style="color:#2563eb">服务条款</a> · <a href="#" onclick="document.getElementById('cookie-modal').style.display='block';return false" style="color:#2563eb">Cookie/本地存储说明</a><br>© 大学生成长实验室 dxsczsys.com</div>
